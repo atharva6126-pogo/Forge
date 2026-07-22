@@ -1,0 +1,36 @@
+name: Feature request
+description: Propose a change to Forge
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Before proposing, check the product docs (docs/PRODUCT_SPECIFICATION.md,
+        docs/ROADMAP.md). Significant architectural changes should be raised as an
+        ADR (docs/adr/).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What user problem or product need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: input
+    id: related-docs
+    attributes:
+      label: Related docs / ADRs
+      placeholder: e.g. docs/QUEST_SYSTEM.md, docs/adr/0006-...
+    validations:
+      required: false

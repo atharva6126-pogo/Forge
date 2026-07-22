@@ -1,0 +1,36 @@
+# Docker build context is the repo root (workspace builds need sibling packages).
+# Keep the context small: exclude deps, build output, caches, and local files.
+
+# Node / Next
+**/node_modules
+**/.next
+**/out
+**/.turbo
+
+# Python
+**/__pycache__
+**/*.pyc
+**/.venv
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+
+# VCS / CI / editors
+.git
+.github
+.vscode
+.idea
+
+# Tests / coverage / reports
+**/coverage
+**/test-results
+**/playwright-report
+
+# Local env & secrets (never bake into images)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Docs & meta (not needed at build time)
+docs
+*.md

@@ -1,0 +1,10 @@
+# Code ownership for review routing.
+# Replace OWNER with the GitHub username/team that should own the code, then
+# enable "Require review from Code Owners" in branch protection.
+
+# Default owner for everything in the repo.
+* @OWNER
+
+# The pure domain and the architecture docs deserve extra scrutiny.
+/packages/forge-domain/ @OWNER
+/docs/adr/ @OWNER

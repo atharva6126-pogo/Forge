@@ -1,0 +1,19 @@
+# forge-domain — the pure, innermost layer of Forge.
+#
+# HARD RULE: this package has ZERO third-party runtime dependencies. It must
+# never import pydantic, SQLAlchemy, FastAPI, or any AI SDK. Business rules live
+# here and stay independent of frameworks, databases, and providers. A purity
+# test (tests/test_purity.py) and a Ruff banned-api rule enforce this.
+[project]
+name = "forge-domain"
+version = "0.0.0"
+description = "Forge pure domain model (Domain-Driven Design). No third-party runtime deps."
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forge_domain"]

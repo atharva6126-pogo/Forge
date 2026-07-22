@@ -1,0 +1,18 @@
+# Build output & dependencies
+node_modules/
+dist/
+.next/
+out/
+.turbo/
+coverage/
+
+# Lockfiles (generated)
+pnpm-lock.yaml
+uv.lock
+
+# Python-managed (Prettier must not touch Python)
+.venv/
+__pycache__/
+
+# Generated
+next-env.d.ts

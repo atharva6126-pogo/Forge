@@ -1,0 +1,31 @@
+{
+  "recommendations": [
+    // TypeScript / React / styling
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+
+    // Python
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "ms-python.black-formatter",
+    "ms-python.mypy-type-checker",
+
+    // Data / infra / config
+    "tamasfe.even-better-toml",
+    "ms-azuretools.vscode-docker",
+    "redhat.vscode-yaml",
+
+    // Docs & workflow
+    "bierner.markdown-mermaid",
+    "editorconfig.editorconfig",
+    "github.vscode-github-actions",
+    "anthropic.claude-code"
+  ],
+  "unwantedRecommendations": [
+    // Prettier owns TS/JS formatting; Black owns Python.
+    "hookyqr.beautify",
+    "ms-python.autopep8"
+  ]
+}

@@ -1,0 +1,29 @@
+# forge-core — infrastructure / shared kernel.
+#
+# The first layer OUTSIDE the pure domain. It may import forge-domain and
+# third-party infrastructure (pydantic, SQLAlchemy, …). It provides: validated
+# settings, logging, the SQLAlchemy DeclarativeBase + persistence (ORM) models,
+# and repository ADAPTERS that map ORM rows <-> domain aggregates.
+#
+# Persistence models here are deliberately SEPARATE from domain aggregates in
+# forge-domain — see docs/adr/0008-domain-vs-persistence-separation.md.
+[project]
+name = "forge-core"
+version = "0.0.0"
+description = "Forge infrastructure/shared kernel: settings, logging, persistence, repository adapters."
+requires-python = ">=3.13"
+dependencies = [
+  "forge-domain",
+  "pydantic>=2.10.4",
+  "pydantic-settings>=2.7.1",
+  "sqlalchemy>=2.0.36",
+  "pgvector>=0.3.6",
+  "psycopg[binary]>=3.2.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forge_core"]

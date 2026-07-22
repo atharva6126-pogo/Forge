@@ -1,0 +1,12 @@
+{
+  "name": "@forge/config-typescript",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Shared TypeScript compiler configurations for the Forge monorepo.",
+  "files": [
+    "base.json",
+    "nextjs.json",
+    "react-library.json"
+  ]
+}

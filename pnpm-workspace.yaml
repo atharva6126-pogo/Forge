@@ -1,0 +1,9 @@
+# pnpm workspace definition.
+#
+# Only directories that contain a package.json are treated as workspace
+# packages. The Python packages under packages/ (forge-domain, forge-core,
+# forge-ai, forge-ml) and the FastAPI app under apps/api intentionally have NO
+# package.json — they are managed by uv, not pnpm, and are simply skipped here.
+packages:
+  - "apps/*"
+  - "packages/*"

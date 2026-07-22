@@ -1,0 +1,132 @@
+# Root of the Forge Python (uv) workspace.
+#
+# This root is a *virtual* aggregator: it ships no application code of its own.
+# It (1) declares the uv workspace members, (2) pins shared dev tooling, and
+# (3) centralises Ruff / Black / mypy / pytest configuration so every Python
+# package and app obeys identical rules. A single uv.lock at the repo root locks
+# the entire Python dependency graph.
+#
+# Dependency direction (enforced by convention + the forge-domain purity test):
+#   forge-domain  ->  forge-core  ->  forge-ai / forge-ml  ->  apps/api
+# Nothing inner may import anything outer. See docs/adr/0006-ddd-and-dependency-rule.md
+[project]
+name = "forge"
+version = "0.0.0"
+description = "Forge — a Personal Operating System for deliberate self-improvement."
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+  "apps/api",
+  "packages/forge-domain",
+  "packages/forge-core",
+  "packages/forge-ai",
+  "packages/forge-ml",
+]
+
+# Resolve the internal packages from the workspace rather than PyPI.
+[tool.uv.sources]
+forge-domain = { workspace = true }
+forge-core = { workspace = true }
+forge-ai = { workspace = true }
+forge-ml = { workspace = true }
+
+# Shared dev tooling, installed into the workspace environment by `uv sync`.
+[dependency-groups]
+dev = [
+  "ruff>=0.9.2",
+  "black>=24.10.0",
+  "mypy>=1.14.1",
+  "pytest>=8.3.4",
+  "pytest-cov>=6.0.0",
+  "pytest-asyncio>=0.25.2",
+  "httpx>=0.28.1",
+]
+
+# ----------------------------------------------------------------------------
+# Ruff — linter + import sorter (Black owns formatting, so formatting-adjacent
+# rules that would fight Black are disabled).
+# ----------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["apps", "packages"]
+extend-exclude = [".venv", "**/alembic/versions", "**/.next"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "TID", "RUF"]
+# E501 (line length) is delegated to Black.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["forge_domain", "forge_core", "forge_ai", "forge_ml", "forge_api"]
+
+# `id` is the natural name for an entity's identifier in DDD code — allow it.
+[tool.ruff.lint.flake8-builtins]
+builtins-ignorelist = ["id"]
+
+# Guard the Dependency Rule at import time: forge_domain must not import any
+# framework or outer-layer package. Enforced further by a runtime purity test.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pydantic".msg = "forge_domain must stay framework-free; keep pydantic in forge_core and outward."
+"sqlalchemy".msg = "forge_domain must stay persistence-free; keep SQLAlchemy in forge_core."
+"fastapi".msg = "forge_domain must stay framework-free; keep FastAPI in apps/api."
+
+[tool.ruff.lint.per-file-ignores]
+# The bans above only apply inside the pure domain package.
+"packages/forge-core/**" = ["TID251"]
+"packages/forge-ai/**" = ["TID251"]
+"packages/forge-ml/**" = ["TID251"]
+"apps/api/**" = ["TID251"]
+
+# ----------------------------------------------------------------------------
+# Black — deterministic formatter.
+# ----------------------------------------------------------------------------
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+
+# ----------------------------------------------------------------------------
+# mypy — strict static typing.
+# ----------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+namespace_packages = true
+explicit_package_bases = true
+exclude = ["alembic", "\\.venv", "node_modules"]
+# Module names are resolved relative to these roots, so `forge_api.main` is not
+# also seen as `apps.api.src.forge_api.main`. Test dirs are included so their
+# modules resolve by bare name (their basenames are globally unique).
+mypy_path = "packages/forge-domain/src:packages/forge-domain/tests:packages/forge-core/src:packages/forge-core/tests:packages/forge-ai/src:packages/forge-ai/tests:packages/forge-ml/src:packages/forge-ml/tests:apps/api/src:apps/api/tests"
+# Point mypy at the real source roots. Passing bare `packages`/`apps` would make
+# each src-layout file resolve under two module paths (e.g. both
+# `apps.api.src.forge_api.…` and `forge_api.…`), and would try to scan the
+# TypeScript-only packages/ui. Run simply as `uv run mypy`.
+files = [
+  "packages/forge-domain/src",
+  "packages/forge-domain/tests",
+  "packages/forge-core/src",
+  "packages/forge-core/tests",
+  "packages/forge-ai/src",
+  "packages/forge-ai/tests",
+  "packages/forge-ml/src",
+  "packages/forge-ml/tests",
+  "apps/api/src",
+  "apps/api/tests",
+]
+
+# ----------------------------------------------------------------------------
+# pytest.
+# ----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+# importlib import mode + no __init__.py in tests/ dirs: each package owns a
+# `tests` directory, so the legacy prepend mode would collide on the `tests`
+# package name (and on duplicate module basenames like test_interfaces.py).
+addopts = "-ra -q --strict-markers --import-mode=importlib"
+testpaths = ["apps", "packages"]
+asyncio_mode = "auto"

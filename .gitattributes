@@ -1,0 +1,29 @@
+# Normalise line endings to LF across every platform.
+* text=auto eol=lf
+
+*.py    text
+*.ts    text
+*.tsx   text
+*.js    text
+*.mjs   text
+*.cjs   text
+*.json  text
+*.md    text
+*.yaml  text
+*.yml   text
+*.toml  text
+Makefile text
+
+# Binary assets — never touch these.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+
+# Generated lockfiles: mark as generated and suppress diff noise in reviews.
+pnpm-lock.yaml linguist-generated=true -diff
+uv.lock        linguist-generated=true -diff

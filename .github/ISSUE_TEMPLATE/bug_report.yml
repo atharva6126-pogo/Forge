@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a defect in Forge
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please fill in enough detail to reproduce.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - web (frontend)
+        - api (backend)
+        - domain
+        - ai / ml
+        - infrastructure / tooling
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node/Python versions, commit SHA.
+    validations:
+      required: false

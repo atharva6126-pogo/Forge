@@ -1,0 +1,25 @@
+# forge-ml — framework-agnostic ML interfaces (ports).
+#
+# The BASE install is pure interfaces so `uv sync` never has to download PyTorch.
+# The heavy scientific stack (scikit-learn, XGBoost, PyTorch) lives in OPTIONAL
+# extras, installed only where models are actually trained/served. Torch in
+# particular is large and platform-specific, so keeping it optional is deliberate.
+# See docs/ML_ARCHITECTURE.md and docs/adr/0004-ai-ml-package-layout.md.
+[project]
+name = "forge-ml"
+version = "0.0.0"
+description = "Forge ML layer: framework-agnostic training/inference interfaces (ports)."
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+sklearn = ["scikit-learn>=1.6.0"]
+xgboost = ["xgboost>=2.1.3"]
+torch = ["torch>=2.5.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forge_ml"]
